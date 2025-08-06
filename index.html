@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dinara Usonova - Aspiring Mathematics Major at UC Berkeley. Explore my academic journey, research projects, and mathematical insights.">
+    <meta name="keywords" content="mathematics, UC Berkeley, student portfolio, academic research, mathematical analysis">
+    <meta name="author" content="Dinara Usonova">
+    <meta property="og:title" content="Dinara Usonova - Mathematics Student Portfolio">
+    <meta property="og:description" content="Discover the mathematical journey of UC Berkeley student Dinara Usonova through her academic portfolio showcasing research and projects.">
+    <meta property="og:type" content="website">
+    <title>Dinara Usonova | Mathematics Student Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/petite-vue" defer init></script>
+</head>
+<body v-scope>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#home" class="brand-text" @click="closeMenu">Dinara Usonova</a>
+                <div class="brand-accent"></div>
+            </div>
+            <ul class="nav-menu" :class="{ active: menuOpen }">
+                <li><a href="#home" @click="closeMenu">Home</a></li>
+                <li><a href="#about" @click="closeMenu">About</a></li>
+                <li><a href="#resume" @click="closeMenu">Resume</a></li>
+                <li><a href="#research" @click="closeMenu">Research</a></li>
+                <li><a href="#contact" @click="closeMenu">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" @click="toggleMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">Dinara Usonova</span>
+                    <span class="title-sub">Mathematics Student</span>
+                </h1>
+                <p class="hero-description">
+                    Undergraduate student pursuing a Bachelor's degree in Mathematics at UC Berkeley. 
+                    Interested in pure mathematics, statistical analysis, and helping fellow students learn.
+                </p>
+                <div class="hero-actions">
+                    <a href="#resume" class="btn btn-primary">View Resume</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQED5Qa0gIlXsw/profile-displayphoto-shrink_800_800/B4EZdnob_9H0Ac-/0/1749790344156?e=1757548800&v=beta&t=sNXlK4v0r9CXZtKkH9UIHztwRMt_YecefohjSK2fUTo" alt="Dinara Usonova - Mathematics Student at UC Berkeley" class="profile-image">
+                    <div class="image-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Mathematical mind with a passion for problem-solving</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-description">
+                        I'm a mathematics undergraduate at UC Berkeley with a strong foundation in calculus, linear algebra, 
+                        and statistics. I enjoy problem-solving and have developed skills in programming languages 
+                        commonly used in mathematical applications.
+                    </p>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h3>Coursework</h3>
+                            <ul>
+                                <li>Calculus I, II, III</li>
+                                <li>Linear Algebra</li>
+                                <li>Statistics 134</li>
+                                <li>Discrete Mathematics</li>
+                                <li>Differential Equations</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Technical Skills</h3>
+                            <ul>
+                                <li>Python (NumPy, Matplotlib)</li>
+                                <li>R for Statistical Analysis</li>
+                                <li>LaTeX for Mathematical Writing</li>
+                                <li>Basic HTML/CSS</li>
+                                <li>Microsoft Excel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="equation-display">
+                        <div class="equation" v-for="eq in equations" :key="eq.id">
+                            {{ eq.formula }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Resume</h2>
+                <p class="section-subtitle">Comprehensive background in mathematics, leadership, and international programs</p>
+            </div>
+            
+            <div class="resume-content">
+                <!-- Contact Info Header -->
+                <div class="resume-header">
+                    <h3 class="resume-name">Dinara Usonova</h3>
+                    <div class="resume-contact">
+                        <div class="contact-item-resume">
+                            <span>📍 3068 Kyne St W, San Mateo, CA 94403</span>
+                        </div>
+                        <div class="contact-item-resume">
+                            <span>📱 (415) 245-7537</span>
+                        </div>
+                        <div class="contact-item-resume">
+                            <span>📧 dinarausonovac@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="resume-section">
+                    <h4 class="resume-section-title">Summary</h4>
+                    <p class="resume-summary">
+                        Motivated and dedicated international student majoring in Applied Mathematics with leadership experience in student government, 
+                        international programs, and digital outreach. Proficient in 4 languages with strong communication, organization, and project 
+                        management skills (e.g., event planning, front-desk support, public speaking, social media strategy). Committed to educational access, 
+                        student support, and cross-cultural collaboration.
+                    </p>
+                </div>
+
+                <!-- Education -->
+                <div class="resume-section">
+                    <h4 class="resume-section-title">Education</h4>
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>University of California, Berkeley</h5>
+                            <span class="resume-date">Aug 2025 - May 2027</span>
+                        </div>
+                        <p class="resume-item-subtitle">Bachelor's Degree in Mathematics</p>
+                        <p class="resume-item-description">Incoming transfer student pursuing advanced mathematics studies</p>
+                    </div>
+                    
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>De Anza College</h5>
+                            <span class="resume-date">Jan 2023 - June 2025</span>
+                        </div>
+                        <p class="resume-item-subtitle">Associate of Science - Mathematics | GPA: 3.66/4.00</p>
+                        <ul class="resume-item-list">
+                            <li>Recent Coursework: Differential Equations, Linear Algebra, Meteorology, Introduction to Art</li>
+                            <li>Dean's List recipient (2023–2025)</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>Yssykkul High School</h5>
+                            <span class="resume-date">Sep 2018 - June 2022</span>
+                        </div>
+                        <p class="resume-item-subtitle">5-year private high school for gifted students | CGPA: 4.19/5.00</p>
+                        <p class="resume-item-location">Choktal, Kyrgyzstan</p>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="resume-section">
+                    <h4 class="resume-section-title">Experience</h4>
+                    
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>Chair of Marketing - Inter Club Council (ICC)</h5>
+                            <span class="resume-date">June 2024 - June 2025</span>
+                        </div>
+                        <p class="resume-item-subtitle">De Anza College | Cupertino, CA</p>
+                        <ul class="resume-item-list">
+                            <li>Planned and promoted large-scale student events, including Welcome Day, Homecoming, three Club Days, and Cultural Day</li>
+                            <li>Utilized strategic marketing, public relations, graphic design, and social media to increase student engagement</li>
+                            <li>Held weekly office hours and participated in monthly executive committee meetings</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>Student Assistant & Unibuddy Ambassador</h5>
+                            <span class="resume-date">Oct 2023 - Aug 2025</span>
+                        </div>
+                        <p class="resume-item-subtitle">International Student Program (ISP) | Cupertino, CA</p>
+                        <ul class="resume-item-list">
+                            <li>Led and organized major ISP events including orientation sessions, cultural celebrations, and student panels</li>
+                            <li>Served as Student Ambassador, assisting over 100 prospective international students through Unibuddy platform</li>
+                            <li>Provided front-desk support for inquiries related to admissions, I-20s, and academic policies</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <h5>Social Media Marketing Manager</h5>
+                            <span class="resume-date">Jan 2021 - Mar 2022</span>
+                        </div>
+                        <p class="resume-item-subtitle">"College Hub" | Almaty, Kazakhstan</p>
+                        <ul class="resume-item-list">
+                            <li>Managed college admission information platform with ~10k subscribers</li>
+                            <li>Assisted students to apply and get into colleges abroad with 50% studying in US, Korea, Hong Kong, Dubai, Italy, and Hungary</li>
+                            <li>Led 1-hour virtual drop-ins over Zoom weekly and organized competitions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Skills & Awards -->
+                <div class="resume-two-column">
+                    <div class="resume-section">
+                        <h4 class="resume-section-title">Skills</h4>
+                        <div class="skills-categories">
+                            <div class="skill-group">
+                                <h6>Languages</h6>
+                                <ul>
+                                    <li>Kyrgyz (Native)</li>
+                                    <li>Russian (Fluent)</li>
+                                    <li>English (Fluent)</li>
+                                    <li>Turkish (Advanced)</li>
+                                    <li>Chinese (Beginner)</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h6>Personal Skills</h6>
+                                <ul>
+                                    <li>Communication & Public Speaking</li>
+                                    <li>Organization & Time Management</li>
+                                    <li>Event Planning & Project Management</li>
+                                    <li>Social Media Strategy</li>
+                                    <li>Cross-cultural Collaboration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h4 class="resume-section-title">Awards & Recognition</h4>
+                        <ul class="awards-list">
+                            <li>DASG Silvia Chalista Memorial Scholarship – $2,000 (2025)</li>
+                            <li>International Student Scholars Award – $500 (2025)</li>
+                            <li>VIDA Leadership Award (2024-2025)</li>
+                            <li>Dean's List, De Anza College (2023–2025)</li>
+                            <li>Physics Olympiad Bronze Medal (2019-2020)</li>
+                            <li>WMI Preliminary Round Bronze Medal (2020, 2021)</li>
+                            <li>Owlypia Intellectuals Challenge Certificate (2020)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="research">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Academic Activities</h2>
+                <p class="section-subtitle">Coursework, tutoring, and student involvement</p>
+            </div>
+            <div class="research-timeline">
+                <div class="timeline-item" v-for="item in researchItems" :key="item.id">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">{{ item.date }}</div>
+                        <h3 class="timeline-title">{{ item.title }}</h3>
+                        <p class="timeline-description">{{ item.description }}</p>
+                        <div class="timeline-tags">
+                            <span class="tag" v-for="tag in item.tags" :key="tag">{{ tag }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-subtitle">Open to collaboration and mathematical discussions</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>dinara.usonova@berkeley.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 2.509.953 4.799 2.519 6.54L.029 24l5.612-1.44c1.703.929 3.631 1.45 5.376 1.45 6.621 0 11.988-5.367 11.988-11.987C23.005 5.39 18.638.001 12.017.001zM12.017 21.99c-2.287 0-4.346-.777-6.001-2.072l-.43-.257-4.47 1.146 1.201-4.337-.282-.445C.68 14.581-.006 12.45-.006 11.987c0-6.602 5.368-11.97 11.97-11.97s11.97 5.368 11.97 11.97-5.367 11.97-11.917 11.97z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Berkeley, California</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <a href="mailto:dinara.usonova@berkeley.edu" class="btn btn-primary">Send Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Dinara Usonova. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home" aria-label="Back to top">↑</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
